@@ -3,7 +3,7 @@ const resp = document.querySelector("pre")
 
 const criancas = []
 
-frm.addEventListener("submit", (e) => {
+frm.addEventListener("submit", (e) => { 
     e.preventDefault()
 
     const nome = frm.inName.value
@@ -44,9 +44,10 @@ frm.btResumir.addEventListener("click", () => {
 
     const copia = [...criancas] // aqui utilizando o metodo spread
 
-    copia.sort((a, b) => a.idade - b.idade) // aqui ele ordena pela idade.
+    copia.sort((a, b) => a.idade - b.idade) // aqui ele ordena pela idade. Do menor para o maior.
 
-    let resumo = ""
+    let resumo = "" /* para concatenar o resumo, que vai mostrar a quantidade de crianças por idade e a porcentagem de cada idade em relação ao total de crianças cadastradas. */
+
     let aux = copia[0].idade // menor idade do vetor ordenado.
 
     let nomes = [] // vetor para inserir nomes de cada idade
