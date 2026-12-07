@@ -161,3 +161,74 @@ function logicab2(){
 
 // logicab1()
 // logicab2()
+
+/* C) Elaborar um programa que simule saques em um caixa eletrônico de um banco. Ler o valor solicitado por clientes até ser digitado 0. Sabendo que o caixa dispõe apenas de notas de 10, exiba após cada leitura se o saque é valido ou inválido. Ao final, listar os saques válidos e a soma dos saques. Exiba também o número de saques inválidos. */
+
+
+function logicac1(){
+  const caixaEletronico = []
+
+  let saquesInvalidos = 0
+  do {
+    const valor = Number(prompt("Digite o valor do saque (0 para encerrar): "))
+
+    if (valor == 0) {
+    break
+    } 
+
+    if (valor % 10 == 0) {
+    caixaEletronico.push(valor)
+    console.log(`Saque de R$ ${valor.toFixed(2)} realizado com sucesso!`);
+    } else {
+    saquesInvalidos++
+    console.log(`Saque de R$ ${valor.toFixed(2)} inválido! O caixa só possui notas de R$ 10,00.`);
+    }
+  } while(true)
+
+  console.log("-".repeat(40))
+  console.log("Saques válidos")
+  caixaEletronico.forEach((saque, i) => {
+    console.log(`${i + 1}º saque válido - ${saque.toFixed(2)}`)
+  })
+
+  console.log("-".repeat(40))
+  const soma = caixaEletronico.reduce((acumulador, num) => acumulador + num, 0)
+  console.log(`Valor total de saque: ${soma.toFixed(2)}`)
+  
+  console.log("-".repeat(40))
+  console.log(`Quantidade de saques inválidos: ${saquesInvalidos}`)
+}
+
+function logicac2(){
+
+  console.log("Informe o valor dos saques ou 0 para sair")
+  const saques = []
+  do {
+    const valor = Number(prompt("Saque R$: "))
+    if (valor == 0){
+      break
+    }
+    saques.push(valor)
+    if(valor % 10 == 0){
+      console.log("Saque Realizado com Sucesso")
+    } else {
+      console.log("Erro... Valor Inválido (deve ser múltiplo de 10)")
+    }
+  } while(true)
+
+  console.log("\nSaques Válidos")
+  console.log("-".repeat(40))
+  const saquesValidos = saques.filter(saque => saque % 10 == 0)
+  for (const saque of saquesValidos){
+    console.log(saque.toFixed(2))
+  }
+  console.log("-".repeat(40))
+  const totalSacado = saquesValidos.reduce((total, saque) => total + saque, 0)
+  console.log(`Total dos Saques: R$ ${totalSacado.toFixed(2)}`)
+
+  const saquesInvalidos = saques.length - saquesValidos.length
+  console.log(`\nNº de Tentativas de Saques (saques inválidos): ${saquesInvalidos}`)
+}
+
+// logicac1()
+//logicac2()
