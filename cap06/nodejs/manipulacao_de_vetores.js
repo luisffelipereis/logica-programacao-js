@@ -2,7 +2,7 @@
 
 const prompt = require("prompt-sync")();
 
-function logica1() {
+function logicaa1() {
   
   const alunos = [];
   let nome;
@@ -53,7 +53,7 @@ function logica1() {
 
 /* Lógica 2, para o mesmo problema */
 
-function logica2(){
+function logicaa2(){
 
   const alunos = [];
 
@@ -83,5 +83,81 @@ function logica2(){
   }
 } 
 
-logica2();
+// logicaa1();
+// logicaa2();
 
+
+/*Elaborar um programa que leia nome e idade de 'n' clientes de um banco (até ser digitado 'fim' no nome). Após, classifique e exiba os clientes em 2 grupos: preferencial (a partir de 60 anos) e fila normal (até 59 anos). Informe a ordem de atendimento em cada grupo de acordo com a chegada dos clientes. */
+
+function logicab1(){
+
+  const clientes = []
+  const preferencial = []
+  const normal = []
+
+  do {
+    const nome = prompt("Digite o nome do cliente ou 'fim' para encerrar: ").trim();
+
+    if (nome.toLowerCase() == "fim"){
+      break
+    }
+
+    const idade = Number(prompt("Digite a idade do cliente: "))
+
+    
+    
+    if(idade >= 60){
+      preferencial.push({ nome, idade});
+    } else {
+      normal.push({ nome, idade });
+    }
+
+    clientes.push({nome, idade})    
+    
+  } while(true)
+
+  console.log("----------FILA PREFERENCIAL----------")
+  preferencial.forEach((cliente, indice) => {
+    console.log(`${indice + 1}º - ${cliente.nome} - ${cliente.idade} anos.`)
+  })
+
+  console.log("----------FILA NORMAL----------")
+  normal.forEach((cliente, indice) => {
+    console.log(`${indice + 1}º - ${cliente.nome} - ${cliente.idade} anos.`)
+  })
+}
+
+function logicab2(){
+  console.log("Informe os clientes em ordem de chegada ou 'Fim' no nome para sair")
+
+  const clientes = []
+
+  do {
+    const nome = prompt("Nome: ")
+    if (nome == "Fim") {
+      break
+    }
+
+    const idade = Number(prompt("Idade: "))
+    clientes.push({nome, idade})
+    console.log("Ok! Cliente inserido na fila...")
+
+  } while (true)
+
+  console.log("\nFila Preferencial")
+  console.log("-".repeat(40))
+  const filaPref = clientes.filter(cliente => cliente.idade >= 60)
+  filaPref.forEach((fila, i) => {
+    console.log(`${i + 1}. ${fila.nome}`)
+  })
+  console.log("\nFila Normal")
+  console.log("-".repeat(40))
+  const filaNormal = clientes.filter((cliente, i) => cliente.idade < 60)
+  filaNormal.forEach((fila, i) => {
+    console.log(`${i + 1}. ${fila.nome}`)
+  })
+
+}
+
+// logicab1()
+// logicab2()
