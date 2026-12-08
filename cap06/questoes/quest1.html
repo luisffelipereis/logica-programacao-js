@@ -1,0 +1,61 @@
+<!--Elaborar um programa para gerar uma tabela com os jogos de uma fase eliminatória de um campeonato. O programa deve conter três funções (a serem executadas no evento click de cada botão)para 
+1)validar o preenchimento, adicionar um clube ao vetor e listar os clubes
+2) listar os clubes (se houver)
+3) montar a tabela de jogos, no formato primeiro x último, segundo x penúltimo e assim por diante.
+Exibir mensagem e não listar a tabela de jogos, caso o número de clubes informados seja impar. -->
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogos Eliminatórios</title>
+    <link rel="stylesheet" href="quest1.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <header class="header">
+            <h1>Jogos <span>Eliminatórios</span></h1>
+            <p>Organize os clubes e monte os confrontos do campeonato.</p>
+        </header>
+
+        <section class="painel">
+
+            <div class="section-title">
+                <div>
+                    <h2>Gerenciar clubes</h2>
+                    <p>Adicione os participantes do campeonato.</p>
+                </div>
+            </div>
+
+            <form action="#">
+                <label for="clube">Nome do clube</label>
+
+                <div class="input-group">
+                    <input type="text" id="clube" name="clube" placeholder="Ex: Flamengo" >
+
+                    <input type="submit" value="Adicionar clube" id="btn-adicionar" >
+                </div>
+                <div class="buttons">
+                    <input type="button" value="Listar clubes" id="btn-listar" >
+
+                    <input type="button" value="Montar tabela" id="btn-montarTabela">
+                </div>
+            </form>
+        </section>
+        <section class="resultado">
+            <div class="section-title">
+                <div>
+                    <h2>Resultado</h2>
+                    <p>Clubes cadastrados e confrontos.</p>
+                </div>
+            </div>
+            <pre>Os resultados aparecerão aqui...</pre>
+        </section>
+    </main>
+    <script src="quest1.js"></script>
+</body>
+</html>
