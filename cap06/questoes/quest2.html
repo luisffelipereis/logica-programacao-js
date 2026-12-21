@@ -1,0 +1,29 @@
+<!--Elaborar um programa que adicione números a um vetor. O programa deve impedir a inclusão de números repetidos. Exibir a lista de números a cada inclusão. Ao clicar no botão Verificar Ordem, o programa deve analisar o conteúdo do vetor e informar se os números estão ou não em ordem crescente.-->
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="quest2.css">
+    <title>Programa Números em Ordem</title>
+</head>
+<body>
+    <main>
+        <h1>Programa Números em Ordem</h1>
+
+        <form id="form">
+            <label for="number">Número:</label>
+            <input type="number" id="number" step="1" required>
+
+            <input type="button" value="Adicionar" id="btnAdicionar">
+            <input type="button" value="Verificar Ordem" id="btnVerificar">
+        </form>
+
+        <pre id="resp" aria-live="polite"></pre>
+    </main>
+
+    <script src="quest2.js"></script>
+</body>
+</html>
