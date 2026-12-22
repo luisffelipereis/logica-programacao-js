@@ -1,0 +1,97 @@
+<!--Elaborar um programa que leia nome e número de acertos de candidatos inscritos em um concurso. Listar os dados a cada inclusão. Ao clicar no botão Aprovados 2º Fase, ler   número de acertos para aprovação dos candidatos para a 2ª fase do concurso. O programa deve, então, exibir os candidatos aprovados, ou seja, apenas os que obtivera, nota maior ou igual à nota informada. Exibir os candidatos aprovados em ordem decrescente de números de acertos. Caso nenhum candidato tenha sido aprovado, exibir mensagem-->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de gerenciamento e classificação de candidatos de concurso">
+    <link rel="stylesheet" href="quest3.css">
+    <title>Concurso | Área do Candidato</title>
+</head>
+<body>
+
+    <main class="container">
+
+        <header class="cabecalho">
+            <div class="identidade">
+                <span>Concurso<span class="destaque">Pro</span></span>
+            </div>
+            <span class="status">SISTEMA DE SELEÇÃO</span>
+        </header>
+
+        <section class="introducao">
+            <span class="etiqueta">PAINEL ADMINISTRATIVO</span>
+            <h1>Gerenciamento de <span>candidatos</span></h1>
+            <p>Cadastre participantes, acompanhe os resultados e consulte os aprovados para a próxima etapa.</p>
+        </section>
+
+        <section class="painel-cadastro">
+            <div class="titulo-secao">
+                <div>
+                    <span class="numero-secao">CADASTRO</span>
+                    <h2>Novo candidato</h2>
+                </div>
+                <span class="icone-cadastro">+</span>
+            </div>
+
+            <form action="#" id="form-candidatos">
+
+                <div class="campos">
+                    <div class="campo">
+                        <label for="name">Nome do candidato</label>
+                        <input type="text" id="name" placeholder="Digite o nome completo" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="acertos">Número de acertos</label>
+                        <input type="number" min="0" max="100" id="acertos" placeholder="Ex: 85" required>
+                    </div>
+                </div>
+
+                <button type="submit" id="btn-Adicionar" class="btn-adicionar">
+                    <span>Adicionar candidato</span>
+                    <span class="seta">→</span>
+                </button>
+
+            </form>
+        </section>
+
+        <section class="painel-resultados">
+
+            <div class="titulo-secao">
+                <div>
+                    <span class="numero-secao">RESULTADOS</span>
+                    <h2>Lista de candidatos</h2>
+                </div>
+                <span class="icone-lista">≡</span>
+            </div>
+
+            <div class="acoes">
+                <button type="button" id="btn-Listar" class="btn-listar">
+                    Listar todos
+                </button>
+
+                <button type="button" id="btn-Aprovados" class="btn-aprovados">
+                    Aprovados 2ª fase
+                    <span>→</span>
+                </button>
+            </div>
+
+            <div class="area-resultados">
+                <div class="cabecalho-resultados">
+                    <span>RESULTADO DA CONSULTA</span>
+                    <span>CONCURSOPRO</span>
+                </div>
+
+                <pre id="resp" aria-live="polite">Nenhuma consulta realizada. Os resultados aparecerão aqui.</pre>
+            </div>
+
+        </section>
+
+
+    </main>
+
+    <script src="quest3.js"></script>
+</body>
+</html>

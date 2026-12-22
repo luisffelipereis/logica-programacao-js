@@ -4,7 +4,7 @@ const resp = document.querySelector("pre")
 const criancas = []
 
 frm.addEventListener("submit", (e) => { 
-    e.preventDefault()
+    preventDefault()
 
     const nome = frm.inName.value
     const idade = Number(frm.inIdade.value)
